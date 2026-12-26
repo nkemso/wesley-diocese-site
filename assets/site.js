@@ -11,7 +11,7 @@ function fill(e,v){if(!v)return;if(/^https?:\/\//i.test(v)){var a=document.creat
 /* ---- site settings, forms, live stream, giving ---- */
 function forms(){
 var M={nf:['nm','Newsletter','forms_key'],rf:['rm','Convention registration','forms_key'],vf:['vm','Volunteer registration','forms_key'],pf:['pm','Prayer request','prayer_key'],cf:['cm','Website message','forms_key'],sf:['sm','Book suggestion','forms_key']};
-Object.keys(M).forEach(function(id){var f=$(id),key=S[M[id][2]],g=/^https:\/\/script\.google\.com\//.test(S.forms_url||'')&&id!=='rf'&&id!=='pf';if(!f||!(key||g))return;
+Object.keys(M).forEach(function(id){var f=$(id),key=S[M[id][2]],g=/^https:\/\/script\.google\.com\//.test(S.forms_url||'')&&id!=='rf';if(!f||!(key||g))return;
 f.addEventListener('submit',function(e){e.preventDefault();var m=$(M[id][0]);m.textContent='Sending...';
 var o={access_key:key,subject:M[id][1]+' - Diocese of Wesley website',from_name:'Diocese of Wesley website'};
 [].forEach.call(f.elements,function(el){if(!el.type||el.type==='submit'||el.type==='button')return;

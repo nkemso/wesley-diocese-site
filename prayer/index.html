@@ -83,8 +83,8 @@ footer{background:var(--navy);color:#c3d2e4;padding:32px 0 24px;font-size:.88rem
 <label>Your request<textarea required placeholder="How can we pray with you?"></textarea></label>
 <label>Your name (optional)<input autocomplete="name"></label>
 <label>Email or phone (optional, only if you would like a reply)<input autocomplete="email"></label>
-<label class="chk"><input type="checkbox"> Please keep my request private to the prayer team. Do not share it publicly.</label>
-<div class="priv"><b>Privacy:</b> Requests are read only by the Diocese’s prayer team, are not published without your permission, and you may leave out your name and contact details. [Official privacy statement and who the prayer team is: to be supplied by the Diocese]</div>
+<label class="chk"><input type="checkbox"> Do not share my request with anyone else.</label>
+<div class="priv"><b>Privacy:</b> Your request is emailed only to Very Rev Nkem Ofoelue, Diocesan Minister of Evangelism and Discipleship. It is not published. You may leave out your name and contact details.</div>
 <button class="btn p" type="submit">Submit request</button>
 <p class="note" id="pm" style="color:var(--em);font-weight:600"></p>
 </form>
@@ -99,7 +99,7 @@ footer{background:var(--navy);color:#c3d2e4;padding:32px 0 24px;font-size:.88rem
 
 <script>
 document.getElementById('eb').textContent='Prayer & Devotional Centre';document.getElementById('h1').textContent='Draw near to God';document.getElementById('hp').textContent='The Daily Devotional and a place to share your prayer needs. A ministry of the Department of Evangelism and Discipleship.';
-document.getElementById('pf').addEventListener('submit',function(e){e.preventDefault();document.getElementById('pm').textContent='Prayer requests are not being received yet. Nothing you typed has been saved or sent. Please do not submit real requests until this form is connected.'});
+document.getElementById('pf').addEventListener('submit',function(e){e.preventDefault();document.getElementById('pm').textContent='Not sent. Please try again shortly.'});
 </script>
 <script src="/assets/site.js" defer></script>
 </body>
