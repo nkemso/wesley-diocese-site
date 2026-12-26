@@ -10,14 +10,15 @@ function fill(e,v){if(!v)return;if(/^https?:\/\//i.test(v)){var a=document.creat
 
 /* ---- site settings, forms, live stream, giving ---- */
 function forms(){
-var M={rf:['rm','Convention registration','forms_key'],vf:['vm','Volunteer registration','forms_key'],pf:['pm','Prayer request','prayer_key'],cf:['cm','Website message','forms_key'],sf:['sm','Book suggestion','forms_key']};
-Object.keys(M).forEach(function(id){var f=$(id),key=S[M[id][2]];if(!f||!key)return;
+var M={nf:['nm','Newsletter','forms_key'],rf:['rm','Convention registration','forms_key'],vf:['vm','Volunteer registration','forms_key'],pf:['pm','Prayer request','prayer_key'],cf:['cm','Website message','forms_key'],sf:['sm','Book suggestion','forms_key']};
+Object.keys(M).forEach(function(id){var f=$(id),key=S[M[id][2]],g=/^https:\/\/script\.google\.com\//.test(S.forms_url||'')&&id!=='rf'&&id!=='pf';if(!f||!(key||g))return;
 f.addEventListener('submit',function(e){e.preventDefault();var m=$(M[id][0]);m.textContent='Sending...';
 var o={access_key:key,subject:M[id][1]+' - Diocese of Wesley website',from_name:'Diocese of Wesley website'};
 [].forEach.call(f.elements,function(el){if(!el.type||el.type==='submit'||el.type==='button')return;
 var l=el.closest('label'),k='Field';if(l){k=[].filter.call(l.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join(' ').trim()||'Option'}
 o[k]=el.type==='checkbox'?(el.checked?'Yes':'No'):el.value;if(el.type==='email')o.email=el.value});
-fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)})
+if(g){o.type=M[id][1]}
+fetch(g?S.forms_url:'https://api.web3forms.com/submit',g?{method:'POST',body:new URLSearchParams(o)}:{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)})
 .then(function(r){return r.json()}).then(function(j){if(j.success){m.textContent='Thank you. Your submission has been received.';f.reset()}else m.textContent='Sorry, something went wrong. Please try again later.'})
 .catch(function(){m.textContent='Sorry, something went wrong. Please try again later.'})})})}
 load('/content/site.json').then(function(s){S=s||{};

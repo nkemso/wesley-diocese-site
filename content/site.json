@@ -11,6 +11,7 @@
   "account_name": "",
   "account_number": "",
   "paystack_url": "",
+  "forms_url": "",
   "forms_key": "",
   "prayer_key": ""
 }

@@ -35,6 +35,11 @@
   ],
   "speakers": [
     {
+      "name": "The Rt. Rev. Dr. Stephen Moses Ogolo",
+      "title": "The Diocesan Bishop",
+      "photo": ""
+    },
+    {
       "name": "Bro. Victor Odiba",
       "title": "Expositions I and II",
       "photo": ""
@@ -67,6 +72,21 @@
     {
       "name": "Very Rev. Joseph Onyemachi Chukwuma",
       "title": "Bible Study 2",
+      "photo": ""
+    },
+    {
+      "name": "The Very Rev. Chibuzo Nwosu",
+      "title": "",
+      "photo": ""
+    },
+    {
+      "name": "The Very Rev. Nkem Ofoelue",
+      "title": "",
+      "photo": ""
+    },
+    {
+      "name": "Evangelist Uwemedimo Effiom",
+      "title": "",
       "photo": ""
     }
   ],

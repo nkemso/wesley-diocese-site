@@ -21,6 +21,19 @@ collections:
   - name: content
     label: Website Content
     files:
+      - name: messages
+        label: Messages and Sermons
+        file: content/messages.json
+        fields:
+          - label: Messages
+            name: items
+            widget: list
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Preacher, name: speaker, widget: string }
+              - { label: Date (YYYY-MM-DD), name: date, widget: string }
+              - { label: Full message, name: body, widget: text, required: false }
+              - { label: Page link (leave blank if the message is typed above), name: link, widget: string, required: false }
       - name: news
         label: News and Announcements
         file: content/news.json
@@ -207,5 +220,6 @@ collections:
           - { label: Account name (verified), name: account_name, widget: string, required: false }
           - { label: Account number (verified), name: account_number, widget: string, required: false }
           - { label: Paystack payment page link, name: paystack_url, widget: string, required: false }
+          - { label: Forms script link (Google), name: forms_url, widget: string, required: false }
           - { label: Web3Forms key for contact, registration and volunteer forms, name: forms_key, widget: string, required: false }
           - { label: Web3Forms key for prayer requests (separate private inbox), name: prayer_key, widget: string, required: false }

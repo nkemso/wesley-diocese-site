@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Messages · Diocese of Wesley</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="/assets/messages.css"></head><body>
+<header class="top"><a href="/">Home</a><a href="/media/">Media Centre</a><a href="/messages/">All messages</a><h1 id="h1">Messages</h1></header>
+<main><div id="l"><a class="mc" href="/messages/christmas-day-2026/"><b>The Savior Is Born</b>Very Rev. Joel Okorie, PhD</a><a class="mc" href="/christmas/"><b>To Us a Saviour Is Given!</b>The Prelate’s Christmas Message</a></div>
+<script>
+var I=[],l=document.getElementById('l'),h1=document.getElementById('h1');
+function e(s){return String(s||'').replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function show(){if(!I.length)return;var n=location.hash.match(/^#m(\d+)$/),m=n&&I[n[1]];
+h1.textContent=m?m.title:'Messages';
+l.innerHTML=m?'<p class="meta">'+e(m.speaker)+'<br>'+e(m.date)+'</p>'+String(m.body||'').split(/\n\s*\n/).map(function(p){return'<p>'+e(p).replace(/\n/g,'<br>')+'</p>'}).join(''):
+I.map(function(x,i){return{x:x,i:i}}).sort(function(a,b){return String(b.x.date).localeCompare(String(a.x.date))}).map(function(o){var u=/^(\/|https:)/.test(o.x.link||'')?o.x.link:'#m'+o.i;return'<a class="mc" href="'+e(u)+'"><b>'+e(o.x.title)+'</b>'+e(o.x.speaker)+'<br>'+e(o.x.date)+'</a>'}).join('')}
+addEventListener('hashchange',show);
+fetch('/content/messages.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){I=d.items||[];show()}).catch(function(){});
+</script></main></body></html>
